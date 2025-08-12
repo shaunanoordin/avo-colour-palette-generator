@@ -52,9 +52,11 @@ class App {
 
     this.pickColour = this.pickColour.bind(this)
     this.unpickColour = this.unpickColour.bind(this)
+    this.toggleDesaturate = this.toggleDesaturate.bind(this)
 
     this.generateColours()
     this.renderPalette()
+    this.setupAdditionalControls()
   }
 
   /*
@@ -141,6 +143,25 @@ class App {
     const eleSelection = document.querySelector('#selection')
     eleSelection.removeEventListener('click', this.unpickColour)
     eleSelection.removeChild(eleColour)
+  }
+
+  /*
+  Setup additional controls!
+   */
+  setupAdditionalControls () {
+    const controlDesaturate = document.querySelector('#control-desaturate')
+    controlDesaturate.addEventListener('change', this.toggleDesaturate)
+  }
+
+  toggleDesaturate (e) {
+    const controlInput = e.currentTarget
+    if (controlInput.checked) {
+      document.querySelector('#palette').style.filter = 'saturate(0)'
+      document.querySelector('#selection').style.filter = 'saturate(0)'
+    } else {
+      document.querySelector('#palette').style.filter = ''
+      document.querySelector('#selection').style.filter = ''
+    }
   }
 }
 
